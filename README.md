@@ -1,1 +1,1 @@
-# tioetikkurullar
+# tipetikkurullar
