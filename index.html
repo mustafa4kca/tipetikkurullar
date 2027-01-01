@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>Etik kurul başvuru yolu</title>
+<meta name="claude:search" content="Hitit Üniversitesi Tıp Fakültesi araştırmacıları için etik kurul başvuru rehberi. Araştırmacı ilk başvurusu için çalışma türünü ve koşullarını işaretler; sayfa etik kurulu, adımları, belgeleri, form numaralarını ve yükleme sırasını gösterir. Yönlendirme tabelası görünümünde, turuncu ve lacivert hatlı bir sihirbaz ve kontrol listesi.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Barlow+Condensed:wght@600;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0e1216);--ink:light-dark(#16191d,#eef1f4);--soft:light-dark(#4d555e,#aab3bd);--rule:light-dark(#b9c0c8,#3a434d);--panel:light-dark(#16191d,#1b2128);--k:#cc3f0c;--a:light-dark(#0f3f86,#2558ad);--n:#4a525c;--line:var(--a);--tint:light-dark(#e4ecf7,#16233a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+.klinik{--line:var(--k);--tint:light-dark(#fbeae3,#331a10)}.bybe{--line:var(--n);--tint:light-dark(#eceef0,#20262c)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Barlow,'Arial Narrow',Arial,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:'Barlow Condensed','Arial Narrow',Arial,sans-serif;font-weight:700;line-height:1.05;margin:0;text-wrap:balance}
+.in{max-width:1080px;margin:auto;padding-inline:max(5vw,16px)}
+button,summary,label{cursor:pointer}:focus-visible{outline:3px solid #f2a900;outline-offset:2px}
+input[type=checkbox]{width:22px;height:22px;margin:0;flex:none;accent-color:var(--line)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{padding-block:26px 20px}header p{margin:8px 0 0;max-width:62ch}
+header small{font-size:14px;color:var(--soft)}h1{font-size:clamp(36px,7vw,60px)}
+.ask{background:var(--panel);color:#fff;padding-block:24px 28px}.ask h2{font-size:28px;margin-bottom:4px}
+.ask>div>p{margin:0 0 14px;color:#cfd6dd}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:6px 36px}
+.cols h3{font-size:20px;padding:10px 0 6px;border-bottom:2px solid;border-color:var(--c)}
+.cols label{display:flex;gap:12px;align-items:flex-start;padding:11px 0;border-bottom:1px solid #434c56;min-height:44px}
+.cols label span{line-height:1.3}.cols small{display:block;font-size:14px;color:#b9c2cb}.cols input{accent-color:var(--c)}
+.cols h4{margin:16px 0 0;font-size:15px;font-weight:600;color:var(--c)}
+.more{margin-top:22px}
+[hidden]{display:none!important}
+.go{position:sticky;bottom:0;z-index:3;display:flex;flex-wrap:wrap;gap:2px 16px;align-items:center;justify-content:space-between;width:100%;margin-top:22px;padding:11px 16px;min-height:52px;border:0;background:var(--line);color:#fff;font-family:inherit;font-size:16px;text-align:left}.go b{font:700 22px/1.1 'Barlow Condensed','Arial Narrow',Arial,sans-serif}.go span{text-decoration:underline;text-underline-offset:3px}
+</style>
+<header class="in">
+<small>Hitit Üniversitesi Tıp Fakültesi. Taslak sürüm, kurul onayından sonra kullanılacaktır.</small>
+<h1>Etik kurul başvuru yolu</h1>
+<p>Ne yapacağınızı işaretleyin. Hangi kurula başvuracağınızı, hangi belgeleri nasıl hazırlayıp hangi sırayla sisteme yükleyeceğinizi gösterelim.</p>
+</header>
+
+<section class="ask"><div class="in">
+<h2>Araştırmanızda ne yapacaksınız?</h2>
+<p>Birden fazla seçebilirsiniz. Klinik Araştırmalar listesinden biri bile uyuyorsa çalışmanın tamamı o kurula gider. İlk satır örnek olarak işaretlidir, değiştirin.</p>
+<div class="cols" id="types"></div>
+<div id="condbox">
+<h2 class="more">Bunlardan hangileri sizin için geçerli?</h2>
+<p>Sorular seçtiğiniz çalışma türüne göre değişir. İşaretledikleriniz belge listesini tamamlar.</p>
+<div class="cols" id="conds"></div>
+</div>
+<button class="go" id="go"><b id="gob"></b><span>Adımları göster</span></button>
+</div></section>
+
+<style>
+#res{scroll-margin-top:0}
+.fork{height:44px;width:26px;background:var(--line);margin-left:22px}
+.board{background:var(--line);color:#fff;padding-block:22px 24px}
+.board h2{font-size:clamp(32px,6vw,52px);margin:4px 0 8px}.board p{margin:0;max-width:66ch}
+.facts{display:flex;flex-wrap:wrap;gap:8px 28px;margin-top:16px}.facts b{font:700 26px/1 'Barlow Condensed','Arial Narrow',Arial,sans-serif;display:block}
+.bar{position:sticky;top:0;z-index:2;background:var(--bg);border-bottom:1px solid var(--rule)}
+.bar .in{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;padding-block:10px}
+.bar progress{flex:1 1 140px;height:10px;appearance:none;border:0;background:var(--rule)}
+.bar progress::-webkit-progress-bar{background:var(--rule)}.bar progress::-webkit-progress-value{background:var(--line)}.bar progress::-moz-progress-bar{background:var(--line)}
+.btn{font-family:inherit;font-size:15px;font-weight:600;min-height:44px;padding:8px 16px;border:2px solid var(--ink);background:none;color:var(--ink)}
+.warn{background:var(--tint);padding:16px 18px;margin:24px 0 0}.warn h3{font-size:22px;margin-bottom:6px}.warn ul{margin:0;padding-left:20px}.warn li+li{margin-top:5px}
+</style>
+<div id="res">
+<div class="in"><div class="fork"></div></div>
+<section class="board" aria-live="polite"><div class="in" id="board"></div></section>
+<div class="bar" id="bar"><div class="in"><span id="count"></span><progress id="prog" value="0" max="1" aria-label="Hazır belgeler"></progress><button class="btn" id="copy">Listeyi kopyala</button><button class="btn" id="reset">Baştan başla</button></div></div>
+
+<style>
+.route{padding-bottom:20px}
+.steps{list-style:none;margin:0;padding:0 0 0 74px;position:relative}
+.steps::before{content:'';position:absolute;left:22px;top:0;bottom:0;width:26px;background:var(--line)}
+.steps>li{position:relative;padding:26px 0 4px}
+.steps>li>i{position:absolute;left:-60px;top:22px;width:46px;height:46px;border:5px solid var(--line);border-radius:50%;background:var(--bg);display:grid;place-items:center;font:700 24px/1 'Barlow Condensed','Arial Narrow',Arial,sans-serif}
+.steps h3{font-size:30px;margin-bottom:6px}.steps h3+.doc{margin-top:10px}.steps p{margin:0 0 10px;max-width:68ch}
+.doc{border-top:1px solid var(--rule);display:grid;grid-template-columns:44px minmax(0,1fr)}.doc:last-child{border-bottom:1px solid var(--rule)}
+.doc>label{display:grid;place-items:start center;padding-top:13px}
+.doc summary{list-style:none;padding:11px 0;display:flex;gap:12px;justify-content:space-between;align-items:flex-start;min-height:46px}
+.doc summary::-webkit-details-marker{display:none}.doc summary b{font-weight:600;font-size:17px;line-height:1.3}.doc summary small{display:block;color:var(--soft);font-size:14px;line-height:1.35}
+.doc summary::after{content:'Nasıl doldurulur';flex:none;font-size:14px;font-weight:600;text-decoration:underline;text-underline-offset:3px;padding-top:2px}
+.doc details[open] summary::after{content:'Kapat'}.doc.task summary::after{content:'Ayrıntı'}.doc.task details[open] summary::after{content:'Kapat'}
+.how{background:var(--tint);padding:14px 18px;margin:0 0 14px}.how ol,.how ul{margin:0;padding-left:20px}.how li+li{margin-top:6px}.how p{margin:10px 0 0}
+.how a{color:inherit;font-weight:600}
+.done summary b{text-decoration:line-through;text-decoration-thickness:1px}
+@media(max-width:560px){.steps{padding-left:44px}.steps::before{left:6px;width:18px}.steps>li>i{left:-49px;width:38px;height:38px;border-width:4px;font-size:20px}.doc{grid-template-columns:34px minmax(0,1fr)}.doc>label{place-items:start}.steps h3{font-size:26px}.doc summary{flex-wrap:wrap;gap:2px 12px}}
+.order{columns:2 300px;column-gap:36px;padding-left:26px;margin:6px 0 14px}.order li{break-inside:avoid;padding:3px 0}.order small{color:var(--soft);font-size:14px;white-space:nowrap}.num{list-style:none;padding:0}.num li{display:grid;grid-template-columns:3.2em minmax(0,1fr)}.num b{font-weight:700}.route p a,.order a{color:inherit;font-weight:600}
+.times{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(200px,100%),1fr));gap:14px 24px;margin:6px 0 14px}.times b{display:block;font:700 34px/1.05 'Barlow Condensed','Arial Narrow',Arial,sans-serif}
+</style>
+<main class="in route"><div id="warn"></div><ol class="steps" id="steps"></ol></main>
+</div>
+
+<script>
+{
+/* FORM ADRESLERİ: formlar siteye yüklenince adresi doküman numarasının karşısına yazın; belgede "Formu indir" bağlantısı görünür. */
+const FORM_ADRESLERI = {
+  '2026-KAEK-01': '', '2026-KAEK-02': '', '2026-KAEK-03': '', '2026-KAEK-04': '', '2026-KAEK-05.1': '', '2026-KAEK-06': '', '2026-KAEK-07': '',
+  '2026-KAEK-08': '', '2026-KAEK-09': '', '2026-KAEK-10': '', '2026-KAEK-11': '', '2026-KAEK-12': '', '2026-KAEK-13': '', '2026-KAEK-14': '',
+  '2026-TAEK-01': '', '2026-TAEK-02': '', '2026-TAEK-03': '', '2026-TAEK-04': '', 'BGOF Örneği (5.1)': '', '2026-TAEK-06': '', '2026-TAEK-07': '', '2026-TAEK-08': '',
+  'KAD-FR-01': '', 'TCOKKA-FR-01': '', 'TCOKKA-FR-13': '', 'Helsinki Bildirgesi 2024': ''
+};
+/* Çevrim içi başvuru sisteminin adresi (https://...) ve sekreterlik telefonu, e-postası. Boş kalırsa genel cümle görünür. */
+const SISTEM = 'https://ubys.hitit.edu.tr';
+const ILETISIM = '<a href="tel:+903642221100">0364 222 11 00</a>, <a href="mailto:etikkurultip@hitit.edu.tr">etikkurultip@hitit.edu.tr</a>';
+
+const $ = (i) => document.getElementById(i);
+const AK = 'Araştırmalar Etik Kurulu', KK = 'Klinik Araştırmalar Etik Kurulu';
+/* kurul (a: Araştırmalar, k: Klinik), id, ad, açıklama, başlık, aynı belgeleri isteyen temel tür(ler) */
+const T = [
+  ['a', 'dosya', 'Hasta dosyası veya kayıt taramak', 'Retrospektif çalışmalar', 'Kayıt ve arşiv'],
+  ['a', 'goruntu', 'Arşivdeki görüntüleri incelemek', 'MR, BT, röntgen, patoloji görüntüsü', 'Kayıt ve arşiv', ['dosya']],
+  ['a', 'arsivdoku', 'Arşivdeki doku örneklerini incelemek', 'Yeni örnek almadan', 'Kayıt ve arşiv', ['dosya']],
+  ['a', 'veri', 'Hazır veya açık veri seti kullanmak', 'Kimliği belirsiz üçüncü taraf verisi', 'Kayıt ve arşiv'],
+  ['a', 'anket', 'Anket veya ölçek uygulamak', 'Yüz yüze, telefonla veya çevrim içi', 'Anket ve görüşme'],
+  ['a', 'olcek', 'Ölçek geliştirmek veya Türkçeye uyarlamak', 'Geçerlilik ve güvenirlik çalışmaları', 'Anket ve görüşme', ['anket']],
+  ['a', 'gorusme', 'Birebir görüşme veya odak grup yapmak', 'Nitel araştırmalar', 'Anket ve görüşme', ['anket', 'gozlem']],
+  ['a', 'gozlem', 'Boy, kilo, tansiyon gibi ölçümler yapmak', 'Tedaviyi değiştirmeden', 'Gönüllülerle gözlem'],
+  ['a', 'kohort', 'Kesitsel, kohort veya olgu-kontrol çalışması yapmak', 'Yalnızca eski kayıtları tarayacaksanız en üstteki satırı seçin', 'Gönüllülerle gözlem', ['gozlem']],
+  ['a', 'ornek', 'Kan, doku, idrar veya tükürük almak', 'Tedaviyi değiştirmeden, araştırma için', 'Gönüllülerle gözlem'],
+  ['k', 'ilac', 'Faz I, II, III veya IV ilaç araştırması yürütmek', 'Biyolojik ürünler dahil', 'İlaç ve diğer ürünler'],
+  ['k', 'asi', 'Yeni bir aşıyı gönüllülerde denemek', '', 'İlaç ve diğer ürünler', ['ilac']],
+  ['k', 'endikasyon', 'Ruhsatlı ilacı onaylı kullanımı dışında denemek', 'Farklı hastalık, doz veya uygulama yolu', 'İlaç ve diğer ürünler', ['ilac']],
+  ['k', 'plasebo', 'Bir ilacı plaseboyla karşılaştırmak', '', 'İlaç ve diğer ürünler', ['ilac']],
+  ['k', 'dusuk', 'İki ruhsatlı ilacı onaylı kullanımıyla karşılaştırmak', 'Düşük riskli bilimsel çalışma', 'İlaç ve diğer ürünler'],
+  ['k', 'gozilac', 'Bir ilacı kullanan hastaları gözlemlemek', 'İlaçla yapılan gözlemsel çalışma; tedavi değişmez', 'İlaç ve diğer ürünler'],
+  ['k', 'beyan', 'Sağlık beyanlı ürün veya yöntem çalışması yapmak', '', 'İlaç ve diğer ürünler'],
+  ['k', 'bybe', 'Biyoyararlanım veya biyoeşdeğerlik çalışması yapmak', 'Ayrı kurula başvurulur', 'İlaç ve diğer ürünler'],
+  ['k', 'kok', 'Kök hücre, doku veya hücre uygulamak', '', 'İleri tedavi ve cihaz'],
+  ['k', 'ileri', 'Gen tedavisi veya doku mühendisliği ürünü uygulamak', 'İleri tıbbi tedavi ürünleri', 'İleri tedavi ve cihaz'],
+  ['k', 'cihaz', 'Bir tıbbi cihazı hastada değerlendirmek', '', 'İleri tedavi ve cihaz'],
+  ['k', 'arz', 'Piyasadaki bir cihazla klinik çalışma yapmak', 'Piyasaya arz sonrası çalışma', 'İleri tedavi ve cihaz', ['cihaz']],
+  ['k', 'ivd', 'Tanı kiti veya laboratuvar testinin performansını ölçmek', 'İn vitro tanı amaçlı tıbbi cihaz', 'İleri tedavi ve cihaz'],
+  ['k', 'random', 'Gönüllüleri gruplara rastgele ayırmak', 'Randomizasyon içeren bütün çalışmalar', 'Randomizasyon ve müdahale'],
+  ['k', 'tedavi', 'İlaç ve cihaz dışı bir müdahale yapmak', 'Cerrahi yöntem, egzersiz, eğitim, psikoterapi gibi', 'Randomizasyon ve müdahale']
+];
+
+let st = { t: ['dosya'], c: [], d: [] };
+const load = (x) => { if (x && Array.isArray(x.t)) st = { t: x.t.filter((i) => T.some((y) => y[1] === i)), c: x.c || [], d: x.d || [] }; };
+try { load(JSON.parse(localStorage.getItem('etikyol') || 'null')); } catch (e) {}
+const has = (...x) => x.some((y) => st.t.includes(y));
+/* t: temel türe göre bakar; örneğin aşı seçilince t('ilac') de doğrudur */
+const t = (...x) => T.some((y) => st.t.includes(y[1]) && (x.includes(y[1]) || (y[5] || []).some((b) => x.includes(b))));
+const kind = () => has('bybe') ? 'bybe' : T.some((y) => y[0] === 'k' && st.t.includes(y[1])) ? 'klinik' : 'arastirma';
+const K = () => kind() === 'klinik';
+const olur = () => K() || t('anket', 'gozlem', 'ornek');
+const f = (...a) => a.flat().filter(Boolean);
+const ve = (a) => a.length < 2 ? a.join('') : a.slice(0, -1).join(', ') + ' ve ' + a[a.length - 1];
+const v = (x) => typeof x === 'function' ? x() : x;
+
+/* Kontrol Listesi No 11: türe göre ek başvuru formu */
+const EK = () => f(
+  t('ilac', 'dusuk', 'beyan') && [['Klinik Araştırma Başvuru Formu', 'KAD-FR-01', 1]],
+  t('gozilac') && [['Gözlemsel Çalışmalar Başvuru Formu', '2026-KAEK-07']],
+  t('cihaz') && [['Tıbbi Cihaz Klinik Araştırmaları / Çalışmaları Başvuru Formu', 'TCOKKA-FR-01', 1]],
+  t('ivd') && [['İn Vitro Tanı Amaçlı Tıbbi Cihazlarla Yapılacak Performans Çalışmaları Başvuru Formu', 'TCOKKA-FR-13', 1]],
+  t('kok', 'ileri') && [['Doku ve Hücreler ile İleri Tıbbi Tedavi Ürünleri Klinik Araştırmaları Başvuru Formu', '2026-KAEK-10']]);
+
+/* grup (p: katılımcılar, q: koşullar), id, ad, ne zaman sorulacağı */
+const C = [
+  ['p', 'cocuk', '18 yaşından küçükler katılacak', olur], ['p', 'kisitli', 'Vesayet altındaki (kısıtlı) kişiler katılacak', olur],
+  ['p', 'gebe', 'Gebe, lohusa veya emziren kadınlar katılacak', olur], ['p', 'bilinc', 'Yoğun bakımdaki veya bilinci kapalı kişiler katılacak', olur],
+  ['p', 'bagimli', 'Öğrenci, çalışan, asker gibi bağımlı gruplar katılacak', olur], ['p', 'tanik', 'Okuma yazma bilmeyen veya görme engelli gönüllü olabilir', olur],
+  ['q', 'tez', 'Tez veya akademik amaçlı araştırma', K],
+  ['q', 'dis', 'Başvuru, üniversite ve afiliye kurumlar dışından yapılıyor', () => !K()],
+  ['q', 'merkez', 'Birden fazla merkezde yapılacak', K], ['q', 'cokulke', 'Birden fazla ülkede yapılacak', () => !K()],
+  ['q', 'ce', 'Cihaz CE işaretli ve kullanım amacına uygun kullanılacak', () => t('cihaz', 'ivd')],
+  ['q', 'tesis', 'Araştırma ürünü, TİTCK izin belgeli olmayan bir tesiste üretildi', () => t('ilac', 'dusuk', 'beyan', 'kok', 'ileri')],
+  ['q', 'butunlesik', 'Ürün, CE belgesi olmayan bütünleşik bir tıbbi cihaz içeriyor', () => t('ilac', 'dusuk', 'ileri', 'kok')],
+  ['q', 'materyal', 'Gönüllüye duyuru, broşür, günlük veya kart verilecek', olur],
+  ['q', 'izlem', 'Hasta takip, yan etki izlem veya hasta kartı formu kullanılacak', () => !K() && olur()],
+  ['q', 'ekipdok', 'Ekip için uygulama talimatı veya bilgilendirme metni var', K],
+  ['q', 'butce', 'Hazırlanmış bir bütçe var', () => !K()],
+  ['q', 'sig', 'Gönüllü sigortası gerekiyor', () => !K() && t('ornek')],
+  ['q', 'transfer', 'Biyolojik materyal başka bir yere gönderilecek', () => K() || t('ornek') || has('arsivdoku')],
+  ['q', 'verigonder', 'Araştırma verisi yurt içine veya yurt dışına gönderilecek', () => true],
+  ['q', 'sakla', 'Örnek veya veri sonraki araştırmalar için saklanacak', olur],
+  ['q', 'ara', 'Ara analiz veya Bağımsız Veri İzleme Komitesi raporu var', K],
+  ['q', 'temsilci', () => K() ? 'Başvuruyu yasal temsilci veya sözleşmeli araştırma kuruluşu yapıyor' : 'Başvuruyu, sorumlu araştırmacı adına başka biri yapıyor', () => true],
+  ['q', 'red', 'Daha önce başka bir etik kurula başvuruldu', () => true]
+];
+const c = (...x) => C.some((y) => x.includes(y[1]) && st.c.includes(y[1]) && y[3]());
+
+/* Sigorta (No 23): gözlemsel, düşük riskli ve amacına uygun CE işaretli cihaz çalışmaları dışında zorunlu */
+const sigorta = () => K() && (t('ilac', 'beyan', 'kok', 'ileri', 'tedavi') || (t('cihaz', 'ivd') && !c('ce')) || (has('random') && !t('dusuk', 'gozilac', 'cihaz', 'ivd')));
+
+/* s: hazırlama adımı; no ve kod: [Araştırmalar, Klinik] listesindeki sıra ve doküman numarası */
+const D = [
+  { id: 'kontrol', s: 'uygun', task: 1, ad: 'Sorumlu araştırmacıyı ve ekibi belirleyin', kim: 'Başvurudan önce', how: () => f(
+    'Sorumlu araştırmacı, konuyla ilgili dalda uzmanlığını veya doktorasını tamamlamış hekim ya da diş hekimi olmalıdır.',
+    K() && 'Ekipteki herkesin İyi Klinik Uygulamalar (İKU) belgesi olmalıdır. Belge dört yıl geçerlidir, tarihini kontrol edin.',
+    has('ilac', 'asi', 'ileri') && 'Faz I çalışmasında ekipte bir farmakolog bulunmalıdır.',
+    'Ekibi baştan kesinleştirin. Onaydan sonra araştırmacı değişikliği için Etik Kurul izni gerekir.',
+    c('bagimli') && 'Dersin sorumlusu veya amir, olur alınırken orada bulunmamalıdır. Oluru alacak kişiyi şimdiden seçin.') },
+  { id: 'kayit', s: 'uygun', task: 1, if: () => K() && !(has('gozilac') && T.filter((y) => y[0] === 'k' && has(y[1])).length === 1), ad: 'Kamuya açık veri tabanına kayıt', kim: 'İlk başvurudan önce', how: () => ['Araştırmayı kamuya açık bir klinik araştırma veri tabanına kaydedin.', 'Kayıt numarasını Ön Bilgi ve Başvuru Formu’na yazın.'] },
+  { id: 'protokol', s: 'protokol', no: [3, 3], kod: ['2026-TAEK-03', '2026-KAEK-03'], ad: 'Araştırma Protokolü', kim: () => K() ? 'Sorumlu araştırmacı hazırlar' : 'Bütün araştırmacılar imzalar', how: () => f(
+    'Önce bu belgeyi yazın. Diğer belgelerdeki başlık, amaç, yöntem ve gönüllü sayısı protokolden alınır.',
+    'Örneklem büyüklüğü ve güç analizinin bilgisayar çıktısını protokole ekleyin. Ayrı belge olarak yüklenmez.',
+    K() && 'Destekleyicinin protokolü aynı başlıkları karşılıyorsa bu form yerine onu yükleyebilirsiniz.',
+    t('dosya') && 'Hangi yılların, hangi tanıların ve hangi kayıtların inceleneceğini yazın.',
+    has('goruntu') && 'Görüntülerin türünü, kaynağını ve üzerlerindeki kimlik bilgilerini nasıl sileceğinizi yazın.',
+    has('arsivdoku') && 'Örneklerin hangi arşivden geldiğini ve yeni örnek alınmayacağını yazın.',
+    has('olcek') && 'Çeviri, uzman görüşü, ön uygulama ve geçerlilik adımlarını sırasıyla yazın.',
+    has('gorusme') && 'Görüşmelerin süresini, yerini ve ses veya görüntü kaydı alınıp alınmayacağını yazın.',
+    has('kohort') && 'Grupları nasıl seçeceğinizi ve katılımcıları ne kadar süre izleyeceğinizi yazın.',
+    t('veri') && 'Veri setinin adını, kaynağını, kullanım koşullarını ve kimlik bilgisi içermediğini yazın.',
+    t('anket') && 'Anket veya ölçeğin adını ve nasıl uygulanacağını yazın.',
+    t('ornek') && 'Örneğin türünü, miktarını, saklama koşulunu ve imhasını yazın.',
+    has('endikasyon') && 'Onaylı kullanımın dışına neden çıktığınızı ve bunun bilimsel dayanağını yazın.',
+    has('plasebo') && 'Plasebo kullanmanın gerekçesini ve bu gruptaki gönüllüleri nasıl koruyacağınızı yazın.',
+    has('gozilac') && 'Tedavi kararının araştırmadan bağımsız verildiğini ve hastanın tedavisinin değişmeyeceğini yazın.',
+    has('tedavi') && 'Müdahalenin rutin bakımdan farkını, süresini ve olası risklerini yazın.',
+    has('random') && 'Rastgele gruplamanın yöntemini, grupların oranını ve varsa körlemeyi yazın.') },
+  { id: 'imza', s: 'protokol', no: [0, 4], kod: ['', '2026-KAEK-03 (son sayfa)'], if: K, ad: 'Protokol İmza Sayfası', kim: () => c('merkez') ? 'Koordinatör imzalar' : 'Sorumlu araştırmacı imzalar', how: () => ['Protokol formunun son sayfasıdır. İmzalatıp ayrı PDF olarak yükleyin.'] },
+  { id: 'lit', s: 'protokol', no: [6, 10], ad: 'En az 3 literatür', kim: () => K() ? 'Tam metin' : 'Tam metin veya özet', how: () => ['Protokolde kaynak gösterdiğiniz, konuyla doğrudan ilgili en az üç yayını seçin.'] },
+  { id: 'bgof', s: 'arac', no: [7, 5], kod: ['BGOF Örneği (5.1)', '2026-KAEK-05.1'], if: olur, ad: 'Bilgilendirilmiş Gönüllü Olur Formu (BGOF)', kim: 'Araştırmacı hazırlar, gönüllü araştırma sırasında imzalar', how: () => f(
+    'Tıbbi terim kullanmayın, gönüllüye “siz” diye hitap edin.',
+    K() ? 'Asgari bilgiler listesini (2026-KAEK-05) yanınızda bulundurun. Bu liste yüklenmez.' : 'Hasta ve kontrol grubu için ayrı ayrı hazırlayın. Asgari bilgiler listesine (2026-TAEK-05) göre kontrol edin.',
+    'Sisteme formun imzasız, boş hâlini yükleyin. İmzalar, onaydan sonra gönüllülerden alınır.',
+    K() && 'Olur almayacaksanız gerekçesini Ön Bilgi ve Başvuru Formu’na yazın.',
+    has('plasebo') && 'Gönüllünün etkisiz ilaç (plasebo) alabileceğini açıkça yazın.',
+    has('endikasyon') && 'İlacın bu kullanım için onaylı olmadığını açıkça yazın.',
+    has('random') && 'Grupların rastgele belirleneceğini açıkça yazın.',
+    has('tedavi') && 'Müdahaleyi ve gönüllünün diğer seçeneklerini açıkça yazın.',
+    has('gorusme') && 'Ses veya görüntü kaydı alınacaksa bunun için ayrıca onay isteyin.',
+    t('ornek') && 'Hangi örneğin, ne için alınacağını ve analizin nerede yapılacağını yazın.',
+    c('gebe') && 'Fetüs veya bebek için öngörülen riskleri de yazın.',
+    c('bilinc') && 'Oluru yasal temsilci, yoksa yakınları verir. Gönüllü karar verebilir hâle gelince kendisi bilgilendirilir.',
+    c('tanik') && 'İmza alanına tanık satırı ekleyin. Tanık, araştırma ekibinden olamaz.',
+    c('sakla') && 'Gelecekte kullanım için ayrı bir onay kısmı ekleyin. Gönüllü buraya ayrıca imza atar.') },
+  { id: 'veli', s: 'arac', no: [8, 19], kod: ['BGOF Örneği (5.1)', '2026-KAEK-05.1'], if: () => c('cocuk', 'kisitli'), ad: () => c('cocuk') ? 'Veli / yasal temsilci oluru ve çocuk rıza formu' : 'Yasal temsilci oluru', kim: 'Araştırmacı hazırlar', how: () => f(
+    'Oluru BGOF örneğinden uyarlayın.', c('cocuk') && 'Çocuk için ayrıca, anlayacağı dilde kısa bir rıza formu hazırlayın. Bunun hazır şablonu yoktur.',
+    c('cocuk') && 'Yazılı rıza 9 yaş ve üzerinde alınır, 3-8 yaşta mümkünse alınır.') },
+  { id: 'sivil', s: 'arac', no: [9, 0], if: () => !K() && olur(), ad: 'BGOF’nin sivil üyeye gönderildiğini gösteren e-posta', kim: 'Araştırmacı gönderir', how: () => ['BGOF’yi Kurulun sivil üyesine e-postayla gönderin. Adres, Başvuru Kontrol Listesi’nde yazılıdır.', 'Gönderdiğiniz e-postayı PDF olarak kaydedip yükleyin.'] },
+  { id: 'orf', s: 'arac', no: [10, 6], kod: ['2026-TAEK-06', '2026-KAEK-06'], if: () => K() || t('dosya', 'gozlem', 'ornek'), ad: 'Olgu Rapor Formu (boş örnek)', kim: 'Araştırmacı hazırlar', how: () => f(
+    'Ad, T.C. kimlik no veya dosya numarası yazmayın. Yalnızca kod kullanın.',
+    olur() ? 'Ölçüm zamanlarını ve değişkenleri protokole göre yazın.' : 'Kayıtlardan alacağınız her değişkeni bir satıra yazın.',
+    K() && 'Kullanacağınız ölçek ve anketleri de bu belgeye ekleyin.') },
+  { id: 'anket', s: 'arac', no: [11, 0], if: () => !K() && t('anket'), ad: () => has('gorusme') && !has('anket', 'olcek') ? 'Görüşme soruları (anket / ölçek metni)' : 'Anket / ölçek metni', kim: 'Araştırmacı ekler', how: () => f('Soruların tamamını, gönüllünün göreceği biçimde ekleyin.', has('olcek') && 'Ölçeği uyarlıyorsanız sahibinden aldığınız izni de ekleyin.', has('gorusme') && 'Görüşme için soru listesini veya görüşme rehberini yükleyin.', 'Ankette kimlik bilgisi istemeyin.') },
+  { id: 'materyal', s: 'arac', no: [12, 24], if: () => c('materyal'), ad: () => K() ? 'Gönüllü dokümanları' : 'Duyuru / bilgilendirme materyali', kim: 'Araştırmacı hazırlar', how: () => ['Gönüllünün göreceği ilan, afiş, broşür, günlük veya kartın son hâlini yükleyin.'] },
+  { id: 'izlem', s: 'arac', no: ['13-15', 0], if: () => c('izlem'), ad: 'Hasta Takip, Yan Etki İzlem veya Hasta Kartı İzlem Formu', kim: 'Araştırmacı hazırlar', how: () => ['Hangilerini kullanacaksanız onları, her biri ayrı PDF olarak yükleyin.', 'Formlarda hastanın kimlik bilgisi yer almamalıdır.'] },
+  { id: 'helsinki', s: 'ekip', no: [4, 0], kod: ['Helsinki Bildirgesi 2024', ''], if: () => !K(), ad: 'Helsinki Bildirgesi’nin son metni', kim: 'Bütün araştırmacılar imzalar', how: () => ['2024 metnini kullanın. Önceki sürümler geçerli değildir.'] },
+  { id: 'cv', s: 'ekip', no: [5, 7], kod: ['2026-TAEK-04', '2026-KAEK-04'], ad: 'Özgeçmiş Formu', kim: 'Ekipteki herkes kendi formunu doldurup imzalar', how: () => f(
+    'Her kişi için ayrı dosya yükleyin. Form tarihli ve imzalı olmalıdır.',
+    !K() && 'İyi Klinik Uygulamalar sertifikası olanlar kopyasını da ekler.',
+    t('ilac') && 'TİTCK izinli ilaç araştırmasında sorumlu araştırmacı, Faz I’de farmakolog ayrıca TİTCK özgeçmiş formunu da doldurur.',
+    t('cihaz', 'ivd') && 'Koordinatör, araştırmacılar ve izleyici ayrıca TİTCK özgeçmiş formunu da doldurur.') },
+  { id: 'iku', s: 'ekip', no: [0, 8], if: K, ad: 'İyi Klinik Uygulamalar (İKU) eğitim belgesi', kim: 'Ekipteki herkes', how: () => ['Belge dört yıl geçerlidir. Süresi dolan varsa başvurudan önce yenileyin.'] },
+  { id: 'gorus', s: 'ekip', no: [0, 20], if: () => K() && c('cocuk'), ad: 'Çocuk sağlığı ve hastalıkları uzmanının olumlu görüşü', kim: 'İlgili uzman imzalar', how: () => ['Uzmana protokolü ve çocuk rıza formunu verin.'] },
+  { id: 'kgorus', s: 'ekip', no: [0, 22], if: () => K() && c('kisitli'), ad: 'Uzman görüşleri', kim: 'İlgili uzmanlar imzalar', how: () => ['Araştırma konusunun uzmanından ve psikiyatri uzmanından değerlendirme alın.'] },
+  { id: 'butce', s: 'ek', no: [17, 9], if: () => K() || c('butce'), ad: 'Bütçe detayı', kim: 'Araştırmacı hazırlar', how: () => f('Gider kalemlerini tek tek yazın.', K() && 'Varsa proforma faturaları ekleyin.') },
+  { id: 'butcef', s: 'ek', no: [0, 12], kod: ['', '2026-KAEK-12'], if: () => EK().length, ad: 'Araştırma Bütçe Formu', kim: 'İmzalı', how: () => ['Yalnızca toplam tutarı yazın. Ayrıntılar bütçe detayında yer alır.'] },
+  { id: 'fayda', s: 'ek', no: [0, 13], kod: ['', '2026-KAEK-08'], if: () => t('ilac'), ad: 'Fayda-Risk Değerlendirme Formu', kim: 'Araştırmacı veya destekleyici hazırlar', how: () => ['Öngörülen riskleri, beklenen yararı ve alınacak önlemleri yazın.'] },
+  { id: 'brosur', s: 'ek', no: [0, 14], if: () => t('ilac'), ad: 'Araştırmacı Broşürü ve Araştırma Ürünü Dosyası', kim: 'Destekleyici veya araştırmacı hazırlar', how: () => ['Ürün ruhsatlıysa broşür yerine Kısa Ürün Bilgisi sunabilirsiniz.'] },
+  { id: 'gmp', s: 'ek', no: [0, 15], if: () => c('tesis'), ad: 'İyi İmalat Uygulamaları (İİU/GMP) belgesi', kim: 'Üretici verir', how: () => ['Ürünün üretildiği tesise ait geçerli belgeyi yükleyin.'] },
+  { id: 'mustahzar', s: 'ek', no: [0, 16], if: () => has('gozilac'), ad: 'Etkin maddeyi içeren müstahzarların listesi', kim: 'Araştırmacı hazırlar', how: () => ['Gözlenecek ilacın etkin maddesini içeren ürünlerin tamamını listeleyin.'] },
+  { id: 'uretici', s: 'ek', no: [0, 17], if: () => c('butunlesik'), ad: 'Üretici ve destekleyici taahhüt belgeleri', kim: 'Üretici ve destekleyici imzalar', how: () => ['Bütünleşik cihazın CE belgesi olmadığı için gerekir.'] },
+  { id: 'cihazbelge', s: 'ek', no: [0, 18], if: () => t('cihaz', 'ivd'), ad: 'Cihaz başvuru formunun 6. bölümündeki belgeler', kim: 'İmalatçı veya destekleyici sağlar', how: () => [ve(f(t('cihaz') && 'TCOKKA-FR-01', t('ivd') && 'TCOKKA-FR-13')) + ' formunun 6. bölümünde sayılan belgelerin hepsini yükleyin.', 'Etik Kurul kararı bu aşamada istenmez.'] },
+  { id: 'pediatrik', s: 'ek', no: [0, 21], kod: ['', '2026-KAEK-09'], if: () => t('ilac') && c('cocuk'), ad: 'Pediatrik Araştırma Planı', kim: 'Araştırmacı veya destekleyici hazırlar', how: () => ['İlaç çocuklarda araştırılacağı için gerekir.'] },
+  { id: 'sigorta', s: 'ek', no: [16, 23], if: () => sigorta() || c('sig'), ad: () => K() ? 'Sigorta sertifikası ve poliçesi' : 'Sigorta poliçesi', kim: 'Sigorta şirketi düzenler', how: () => ['Poliçedeki araştırma adı, süre ve gönüllü sayısı protokolle aynı olmalıdır.'] },
+  { id: 'ekipdok', s: 'ek', no: [0, 25], if: () => c('ekipdok'), ad: 'Araştırma ekibi dokümanları', kim: 'Araştırmacı hazırlar', how: () => ['Ekibin kullanacağı uygulama talimatını veya bilgilendirme metnini yükleyin.'] },
+  { id: 'bmtf', s: 'ek', no: [19, 26], kod: ['2026-TAEK-07', '2026-KAEK-11'], if: () => c('transfer'), ad: 'Biyolojik Materyal Transfer Formu', kim: 'Taraflar imzalar', how: () => [K() ? 'Materyal merkez dışına gönderilecekse gerekir.' : 'Yurt içine de yurt dışına da gönderilse gerekir.', 'Örnekleri kimlik bilgisi olmadan, kodlayarak gönderin.'] },
+  { id: 'vgs', s: 'ek', no: [20, '–'], kod: ['2026-TAEK-08', '2026-KAEK-14'], if: () => c('verigonder'), ad: 'Veri Güvenliği Sözleşmesi', kim: 'Taraflar imzalar', how: () => f('Veri yurt içine de yurt dışına da gönderilse gerekir.', K() && 'Kontrol Listesi’nde numarası yoktur, yine de yükleyin.') },
+  { id: 'ara', s: 'ek', no: [0, 27], if: () => c('ara'), ad: 'Ara analiz veya Bağımsız Veri İzleme Komitesi raporu', kim: 'Araştırmacı ekler', how: () => ['En güncel raporu yükleyin.'] },
+  { id: 'yetki', s: 'ek', no: [18, 28], if: () => c('temsilci'), ad: () => K() ? 'Yetkilendirme belgesi' : 'Yetkilendirme Formu', kim: () => K() ? 'Destekleyici verir' : 'Sorumlu araştırmacı imzalar', how: () => [K() ? 'Yasal temsilcinin veya sözleşmeli araştırma kuruluşunun yetkisini göstermelidir.' : 'Sizin adınıza başvuracak kişinin adını ve yetkisini yazın.'] },
+  { id: 'karar', s: 'ek', no: [21, 29], if: () => c('red'), ad: () => K() ? 'Önceki etik kurulun kararı ve değerlendirme belgeleri' : 'Başka bir etik kurulun kararı', kim: 'İlgili etik kuruldan alınır', how: () => ['Karar olumsuz olsa da yükleyin.'] },
+  { id: 'ulke', s: 'ek', no: [22, 0], if: () => c('cokulke'), ad: 'Diğer ülkelerdeki etik kurul görüşleri', kim: 'İlgili etik kurullardan alınır', how: () => ['Araştırmanın yapılacağı diğer ülkelerdeki kurulların görüşlerini yükleyin.'] },
+  { id: 'dekont', s: 'ek', no: [23, 30], if: () => K() ? !c('tez') : c('dis'), ad: 'Başvuru ücreti dekontu', kim: 'Bankadan alınır', how: () => [K() ? 'Tezler ve akademik araştırmalar muaftır. Öyleyse yukarıdaki “Tez veya akademik amaçlı araştırma” kutusunu işaretleyin.' : 'Üniversite ve afiliye kurumlar dışından yapılan başvurularda istenir.'] },
+  { id: 'ekform', s: 'form', no: [0, 11], if: () => EK().length, ad: () => 'Ek başvuru formu: ' + EK().map((x) => x[0]).join(' + '), kim: () => 'İmzalı. Doküman no: ' + EK().map((x) => x[1]).join(', '), ek: 1, how: () => f(
+    'Ön Bilgi ve Başvuru Formu’na ek olarak doldurulur, onun yerine geçmez.',
+    EK().some((x) => x[2]) && 'TİTCK formunun güncel sürümünü TİTCK’nın internet sitesinden alın.',
+    EK().length > 1 && 'Birden fazla tür seçtiğiniz için birden fazla form çıktı. Hangisinin gerektiğini kurul sekreterliğine sorun.',
+    'Başlık, protokol kodu ve versiyon protokolle aynı olmalıdır.') },
+  { id: 'form', s: 'form', no: [1, 1], kod: ['2026-TAEK-01', '2026-KAEK-01'], ad: 'Ön Bilgi ve Başvuru Formu', kim: 'Araştırmacılar ve Anabilim Dalı Başkanı imzalar', how: () => f(
+    'Bilgilerin çoğunu protokolden aktaracağınız için bu formu sona bırakın.',
+    'Taahhütler bu formun içindedir. Ayrı taahhütname yüklemeyin.',
+    'Anabilim Dalı Başkanı onayı da bu formdadır. Ayrı onay yazısı yüklemeyin.',
+    K() && !EK().length && 'İlaç veya cihaz bulunmadığı için ek başvuru formu istenmez. Bunun yerine formun 7. bölümünü doldurun.',
+    !olur() && 'Arşiv çalışması olduğunu ve gönüllü katılımı bulunmadığını belirtin.') },
+  { id: 'liste', s: 'form', no: [2, 2], kod: ['2026-TAEK-02', '2026-KAEK-02'], ad: 'Başvuru Kontrol Listesi', kim: 'Sorumlu araştırmacı imzalar', how: () => ['En son bunu doldurun. Yükleyeceğiniz belgeleri işaretleyin.', 'Buradaki numaralar listedeki sıra numaralarıyla aynıdır.'] }
+];
+const S = [
+  ['uygun', 'Hazırlığı yapın', 'Belge yazmaya başlamadan önce bunları tamamlayın.'],
+  ['protokol', 'Protokolü yazın', 'Bütün belgeler protokole dayanır. Önce protokolü bitirin.'],
+  ['arac', () => olur() ? 'Olur formunu ve veri formlarını hazırlayın' : 'Veri formunu hazırlayın', 'Protokolde yazdıklarınızı uygulayacağınız formlardır.'],
+  ['ekip', 'Ekibin belgelerini toplayın', 'İmza beklemek zaman alır, bu belgeleri erken dağıtın.'],
+  ['ek', 'Ek belgeleri tamamlayın', ''],
+  ['form', 'Başvuru formlarını doldurup imzalatın', 'Bu formlar diğer belgelerdeki bilgileri özetler, o yüzden sona kalır.']
+];
+
+const B = () => K() ? 1 : 0;
+const num = (d) => d.no && d.no[B()];
+const sira = (x) => x === '–' ? 99 : parseFloat(x);
+const act = () => kind() === 'bybe' || !st.t.length ? [] : D.filter((d) => (!d.if || d.if()) && (d.task || num(d)));
+const filed = () => act().filter((d) => !d.task).sort((a, b) => sira(num(a)) - sira(num(b)));
+const kodlar = (d) => d.ek ? EK().map((x) => x[1]) : f(d.kod && d.kod[B()]);
+const link = (k) => { const u = FORM_ADRESLERI[k.replace(' (son sayfa)', '')]; return u ? `<a href="${u}">Formu indir: ${k}</a>` : ''; };
+const opt = (id, a, b, g, on) => `<label><input type="checkbox" id="${g}-${id}" ${on ? 'checked' : ''}><span>${a}${b ? `<small>${b}</small>` : ''}</span></label>`;
+const save = () => { try { localStorage.setItem('etikyol', JSON.stringify(st)); } catch (e) {} };
+
+function choices() {
+  $('types').innerHTML = [['a', AK, '#7fa8ea'], ['k', KK, '#f0602b']].map(([g, h, col]) => { const L = T.filter((x) => x[0] === g); return `<div style="--c:${col}"><h3>${h}</h3>${L.map((x, i) => (i && L[i - 1][4] === x[4] ? '' : `<h4>${x[4]}</h4>`) + opt(x[1], x[2], x[3], 't', st.t.includes(x[1]))).join('')}</div>`; }).join('');
+}
+function conds() {
+  const on = st.t.length && kind() !== 'bybe';
+  $('condbox').hidden = !on; if (!on) return;
+  $('conds').innerHTML = [['p', 'Katılımcılar'], ['q', 'Çalışmanın koşulları']].map(([g, h]) => { const L = C.filter((x) => x[0] === g && x[3]()); return L.length ? `<div style="--c:#cfd6dd"><h3>${h}</h3>${L.map((x) => opt(x[1], v(x[2]), '', 'c', st.c.includes(x[1]))).join('')}</div>` : ''; }).join('');
+}
+function docRow(d) {
+  const on = st.d.includes(d.id), ad = v(d.ad), ks = kodlar(d), ln = ks.map(link).filter(Boolean).join('<br>'), n = num(d);
+  return `<div class="doc ${d.task ? 'task' : ''} ${on ? 'done' : ''}" data-d="${d.id}"><label><input type="checkbox" id="d-${d.id}" ${on ? 'checked' : ''} aria-label="${ad}: hazır"></label><details><summary><span><b>${ad}</b><small>${d.task ? '' : (n === '–' ? 'Listede numarası yok' : 'No ' + n) + (ks.length && !d.ek ? ', ' + ks[0] : '') + '. '}${v(d.kim)}</small></span></summary><div class="how"><ul>${d.how().map((x) => `<li>${x}</li>`).join('')}</ul>${ln ? `<p>${ln}</p>` : ''}</div></details></div>`;
+}
+function counts() {
+  const a = act(), n = a.filter((d) => st.d.includes(d.id)).length, on = a.length > 0;
+  $('bar').hidden = !on;
+  $('count').textContent = `${a.length} işten ${n} tanesi hazır`;
+  $('prog').max = a.length || 1; $('prog').value = n;
+}
+function warnings() {
+  const w = f(
+    K() && T.some((y) => y[0] === 'a' && has(y[1])) && 'Seçtiklerinizden en az biri klinik araştırma sayıldığı için çalışmanın tamamı Klinik Araştırmalar Etik Kurulu’na gider. İki kurula ayrı başvuru yapmayın.',
+    t('ilac') && t('dusuk') && 'Düşük riskli çalışmayı başka bir ilaç araştırmasıyla birlikte seçtiniz. Bu durumda sigorta muafiyeti uygulanmaz.',
+    t('dusuk') && !t('ilac') && 'Düşük riskli çalışmada fayda-risk formu ve ürün dosyası istenip istenmeyeceğini kurul sekreterliğine sorun. Belge listesi bunları beşeri tıbbi ürün klinik araştırmaları için sayar.',
+    t('kok', 'ileri') && 'Ürününüz beşeri tıbbi ürün sayılıyorsa fayda-risk formu, araştırmacı broşürü ve çocuklar için pediatrik plan da gerekir. Kurul sekreterliğine danışın.',
+    !K() && t('ornek') && !c('sig') && 'Örnek alacağınız için gönüllü sigortası gerekip gerekmediğini kurul sekreterliğine sorun.',
+    !K() && t('gozlem') && 'Gözlemlediğiniz hastalarda belirli bir ilacın etkisini inceliyorsanız Klinik Araştırmalar listesindeki “Bir ilacı kullanan hastaları gözlemlemek” satırını seçin.',
+    !K() && t('veri') && !t('dosya') && 'Veri setinin lisansını veya kullanım koşullarını protokolde belirtin.');
+  return w.length ? `<div class="warn"><h3>Dikkat edin</h3><ul>${w.map((x) => `<li>${x}</li>`).join('')}</ul></div>` : '';
+}
+const yer = () => `<p>${SISTEM ? `Başvuru adresi: <a href="${SISTEM}">${SISTEM.replace('https://', '')}</a>, Etik Kurul modülü. ` : ''}${ILETISIM ? '</p><p>Sorularınız ve toplantı tarihi için: ' + ILETISIM : 'Toplantı tarihi için kurul sekreterliğine danışın.'}</p>`;
+const kural = 'Başvurular yalnızca UBYS’deki Etik Kurul modülünden alınır. Her belgeyi ayrı PDF olarak yükleyin. Hiçbirinde hasta veya gönüllü kimliği görünmemelidir.';
+function paint(cls, go, board, warn, steps) { document.body.className = cls; $('gob').textContent = go; $('board').innerHTML = board; $('warn').innerHTML = warn; $('steps').innerHTML = steps; }
+const liler = (xs) => xs.map(([h, p, x], i) => `<li><i>${i + 1}</i><h3>${h}</h3>${p ? `<p>${p}</p>` : ''}${x || ''}</li>`).join('');
+
+function draw() {
+  const open = new Set([...document.querySelectorAll('.doc details[open]')].map((e) => e.closest('.doc').dataset.d));
+  conds(); counts();
+  const k = kind();
+  if (!st.t.length) return paint('bybe', 'Çalışma türünü seçin', '<h2>Çalışma türünü seçin</h2><p>Yukarıdan en az bir seçenek işaretleyince başvuru yolunuz burada görünür.</p>', '', '');
+  if (k === 'bybe') return paint('bybe', 'Biyoyararlanım ve Biyoeşdeğerlik Etik Kurulu', '<p>Bu çalışma fakülte kurullarının dışındadır.</p><h2>Biyoyararlanım ve Biyoeşdeğerlik Etik Kurulu</h2><p>Biyoyararlanım ve biyoeşdeğerlik çalışmaları, TİTCK’nın onayladığı ayrı bir etik kurula yapılır.</p>', '',
+    liler([['Yetkili kurulu bulun', 'Onaylı kurulların listesine TİTCK’nın internet sitesinden ulaşın.'], ['O kurulun belge listesini kullanın', 'Bu sayfadaki fakülte formları geçerli değildir.'], ['Onay ve izni bekleyin', 'Etik kurul onayı ve TİTCK izni çıkmadan başlamayın.']]));
+  const a = act(), F = filed(), e = EK();
+  const neden = e.length ? 'Ön Bilgi ve Başvuru Formu’na ek olarak ' + ve(e.map((x) => x[1])) + ' formu da doldurulur.' : K() ? 'Ek başvuru formu istenmez; Ön Bilgi ve Başvuru Formu’nun 7. bölümü doldurulur.' : olur() ? 'Çalışmanız ilaç, cihaz, randomizasyon veya müdahale içermiyor.' : 'Arşiv veya hazır veri çalışması olduğu için gönüllü olur formu gerekmez.';
+  const son = [['Belgeleri UBYS’ye bu sırayla yükleyin', kural + ' Numaralar Başvuru Kontrol Listesi’yle aynıdır.', `<ol class="order num">${F.map((d) => `<li><b>${num(d)}</b><span>${v(d.ad)}${kodlar(d).length ? ` <small>${kodlar(d).join(', ')}</small>` : ''}</span></li>`).join('')}</ol>${yer()}`],
+    ['Onay gelmeden başlamayın', e.length ? 'Etik kurul onayı ve gerekiyorsa TİTCK izni çıkmadan gönüllü alınamaz.' : olur() ? 'Etik kurul onayı çıkmadan gönüllü alınamaz.' : 'Etik kurul onayı çıkmadan kayıt taranamaz, veri toplanamaz.',
+      (t('ilac') ? '<div class="times"><div><b>24 saat</b>Ciddi advers olay destekleyiciye bildirilir.</div><div><b>7 gün</b>Ölümcül veya hayatı tehdit eden, beklenmeyen ciddi reaksiyonlar kurula ve TİTCK’ya bildirilir.</div><div><b>15 gün</b>Diğer beklenmeyen ciddi reaksiyonlar kurula ve TİTCK’ya bildirilir.</div></div>' : '')]];
+  paint(k, (K() ? KK : AK) + ', ' + F.length + ' belge',
+    `<p>Başvuracağınız kurul</p><h2>${K() ? KK : AK}</h2><p>${neden}</p><div class="facts"><div><b>${F.length} belge</b>yüklenecek</div>${K() ? `<div><b>${e.length ? e.map((x) => x[1]).join(', ') : 'Yok'}</b>ek başvuru formu</div>` : ''}<div><b>${olur() ? 'Gerekli' : 'Gerekmez'}</b>gönüllü olur formu</div>${K() || c('sig') ? `<div><b>${sigorta() || c('sig') ? 'Gerekli' : 'Gerekmez'}</b>gönüllü sigortası</div>` : ''}</div>`,
+    warnings(),
+    liler(S.map(([id, h, p]) => { const ds = a.filter((d) => d.s === id); return ds.length && [v(h), p, ds.map(docRow).join('')]; }).filter(Boolean).concat(son)));
+  document.querySelectorAll('.doc').forEach((x) => { if (open.has(x.dataset.d)) x.querySelector('details').open = true; });
+}
+const tog = (g, id, on) => { st[g] = on ? [...new Set([...st[g], id])] : st[g].filter((x) => x !== id); };
+document.addEventListener('change', (e) => {
+  const m = /^([tcd])-([\w-]+)$/.exec(e.target.id || ''); if (!m) return;
+  const [, g, id] = m;
+  tog(g, id, e.target.checked);
+  save();
+  if (g === 'd') { e.target.closest('.doc').classList.toggle('done', e.target.checked); counts(); return; }
+  draw(); const el = $(e.target.id); if (el && el !== document.activeElement) el.focus({ preventScroll: true });
+});
+$('go').addEventListener('click', () => (st.t.length ? $('res') : $('types')).scrollIntoView());
+$('reset').addEventListener('click', () => { st = { t: [], c: [], d: [] }; save(); choices(); draw(); $('types').scrollIntoView({ block: 'center' }); });
+$('copy').addEventListener('click', async () => {
+  const b = $('copy'), txt = `${K() ? KK : AK} başvurusu\n\n` + filed().map((d) => `[${st.d.includes(d.id) ? 'x' : ' '}] ${num(d)}. ${v(d.ad)}${kodlar(d).length ? ' (' + kodlar(d).join(', ') + ')' : ''}`).join('\n');
+  try { await navigator.clipboard.writeText(txt); b.textContent = 'Kopyalandı'; } catch (e) { b.textContent = 'Kopyalanamadı'; }
+  setTimeout(() => { b.textContent = 'Listeyi kopyala'; }, 1800);
+});
+const start = (d) => { load(d); choices(); draw(); };
+window.claude?.hot?.snapshot(() => st);
+window.claude?.hot?.ready ? window.claude.hot.ready(start) : start(window.claude?.hot?.data);
+}
+</script>
+</body>
+</html>
